@@ -1,0 +1,161 @@
+/* ========================================================
+   Stats Section — Single Line Horizontal Layout
+   ======================================================== */
+
+.stats {
+  background: #FAFAFA;
+  padding: 60px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-gold);
+}
+
+.stats__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.stats__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.stats__tagline {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-3);
+}
+
+.stats__title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.stats__title span {
+  color: var(--color-accent-gold);
+}
+
+/* === Single Line Horizontal Grid === */
+.stats__grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* === Stat Card === */
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 8px;
+  position: relative;
+  transition: transform var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Laurel Wreath SVG decoration */
+.stat-card__wreath {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.stat-card__wreath-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stat-card__number {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  z-index: 1;
+  position: relative;
+}
+
+.stat-card__number--gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-card__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: #555;
+  line-height: 1.3;
+  max-width: 130px;
+  text-align: center;
+}
+
+.stat-card__label strong {
+  display: block;
+  font-size: var(--fs-base);
+  color: var(--color-text-dark);
+  font-weight: 700;
+}
+
+.stat-card__divider {
+  width: 1px;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, rgba(229, 168, 35, 0.4), transparent);
+  flex-shrink: 0;
+}
+
+/* === Responsive === */
+@media (max-width: 860px) {
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 12px;
+  }
+
+  .stat-card__divider {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 8px;
+  }
+
+  .stat-card {
+    padding: 12px 4px;
+  }
+}

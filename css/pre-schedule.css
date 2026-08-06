@@ -1,0 +1,203 @@
+/* ========================================================
+   Pre-Schedule Section
+   ======================================================== */
+
+.pre-schedule {
+  padding: var(--space-20) 0;
+  background: var(--color-bg-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.pre-schedule__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+.pre-schedule__card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(31, 0, 56, 0.18);
+  min-height: 420px;
+}
+
+/* === Left Panel === */
+.pre-schedule__content {
+  background: linear-gradient(135deg, #EDE8F8 0%, #D8C9F0 100%);
+  padding: var(--space-16) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pre-schedule__content::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -80px;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(43, 9, 85, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pre-schedule__content::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(229, 168, 35, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pre-schedule__eyebrow {
+  font-size: var(--fs-md);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-bg-secondary);
+  margin-bottom: var(--space-4);
+  opacity: 0.85;
+}
+
+.pre-schedule__title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-3);
+}
+
+.pre-schedule__title span {
+  color: var(--color-bg-secondary);
+}
+
+.pre-schedule__subtitle {
+  font-size: var(--fs-lg);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-bg-secondary);
+  margin-bottom: var(--space-8);
+  opacity: 0.8;
+}
+
+.pre-schedule__desc {
+  font-size: var(--fs-md);
+  color: #4A3660;
+  line-height: 1.6;
+  margin-bottom: var(--space-8);
+  max-width: 380px;
+}
+
+/* Split CTA Button */
+.pre-schedule__cta-btn {
+  display: inline-flex;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  width: fit-content;
+  box-shadow: 0 6px 24px rgba(31, 0, 56, 0.2);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform var(--transition-spring), box-shadow var(--transition-base);
+}
+
+.pre-schedule__cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(31, 0, 56, 0.3);
+}
+
+.pre-schedule__cta-left {
+  background: var(--gradient-hero);
+  color: var(--color-text-white);
+  padding: 14px 24px;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: filter var(--transition-base);
+  display: flex;
+  align-items: center;
+}
+
+.pre-schedule__cta-right {
+  background: var(--gradient-gold);
+  color: var(--color-text-dark);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.pre-schedule__cta-btn:hover .pre-schedule__cta-left {
+  filter: brightness(1.1);
+}
+
+.pre-schedule__cta-btn:hover .pre-schedule__cta-right {
+  filter: brightness(1.08);
+}
+
+/* === Right Panel — Image === */
+.pre-schedule__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.pre-schedule__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pre-schedule__card:hover .pre-schedule__image img {
+  transform: scale(1.04);
+}
+
+.pre-schedule__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(43, 9, 85, 0.15) 0%, transparent 60%);
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .pre-schedule__card {
+    grid-template-columns: 1fr;
+  }
+
+  .pre-schedule__image {
+    height: 280px;
+    order: -1;
+  }
+
+  .pre-schedule__content {
+    padding: var(--space-10) var(--space-8);
+  }
+}
+
+@media (max-width: 480px) {
+  .pre-schedule__content {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .pre-schedule__title {
+    font-size: 1.8rem;
+  }
+}

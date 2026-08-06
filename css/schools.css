@@ -1,0 +1,191 @@
+/* ========================================================
+   Participating Schools Marquee Section
+   ======================================================== */
+
+.schools {
+  padding: var(--space-20) 0;
+  background: var(--color-bg-white);
+  overflow: hidden;
+}
+
+.schools__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  margin-bottom: var(--space-10);
+}
+
+.schools__header {
+  text-align: center;
+}
+
+.schools__eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-3);
+}
+
+.schools__title {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  color: var(--color-text-dark);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+}
+
+.schools__title span {
+  color: var(--color-accent-gold);
+}
+
+.schools__subtitle {
+  font-size: var(--fs-md);
+  color: #666;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.schools__count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: linear-gradient(135deg, #2B0955, #1F0038);
+  color: var(--color-text-white);
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-top: var(--space-4);
+  box-shadow: var(--shadow-purple);
+}
+
+.schools__count-badge em {
+  color: var(--color-accent-gold);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* === Marquee Container === */
+.schools__marquee-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.schools__marquee-row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fade edges */
+.schools__marquee-row::before,
+.schools__marquee-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.schools__marquee-row::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg-white), transparent);
+}
+
+.schools__marquee-row::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg-white), transparent);
+}
+
+.schools__marquee-track {
+  display: flex;
+  gap: var(--space-4);
+  width: max-content;
+  will-change: transform;
+}
+
+.schools__marquee-track--left {
+  animation: marqueeLeft 30s linear infinite;
+}
+
+.schools__marquee-track--right {
+  animation: marqueeRight 35s linear infinite;
+}
+
+.schools__marquee-row:hover .schools__marquee-track,
+.schools__marquee-row:focus-within .schools__marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* === School Logo Card === */
+.school-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--color-bg-white);
+  border: 1.5px solid rgba(43, 9, 85, 0.12);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  min-width: 200px;
+  height: 72px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.school-logo-card:hover {
+  border-color: rgba(229, 168, 35, 0.5);
+  box-shadow: 0 4px 20px rgba(43, 9, 85, 0.12), 0 0 0 1px rgba(229, 168, 35, 0.3);
+  transform: translateY(-2px);
+}
+
+.school-logo-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: white;
+  letter-spacing: 0.05em;
+}
+
+.school-logo-card__name {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
